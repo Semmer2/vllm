@@ -224,6 +224,7 @@ class Attention(nn.Module, AttentionLayerBase):
         # weight and activation dtype.
         dtype = torch.get_default_dtype()
         if attn_backend is None:
+            self.use_mla = False
             self.attn_backend = get_attn_backend(
                 head_size,
                 dtype,

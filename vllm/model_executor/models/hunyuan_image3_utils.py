@@ -14,6 +14,7 @@ class HunYuanImageAttentionMeta:
     seq_lens: list[int]
     num_image_tokens: int
     first_step: bool
+    num_actual_tokens: int
 
 
 def create_hunyuan_image_attention_meta(
@@ -25,6 +26,7 @@ def create_hunyuan_image_attention_meta(
         seq_lens=[seq_len] * b,
         num_image_tokens=num_image_tokens,
         first_step=first_step,
+        num_actual_tokens=b * q_len1
     )
 
 
