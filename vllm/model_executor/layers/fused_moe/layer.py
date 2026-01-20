@@ -430,6 +430,7 @@ class FusedMoE(CustomOp):
 
         # For smuggling this layer into the fused moe custom op
         compilation_config = vllm_config.compilation_config
+        # print("--------check duplicate ---------------")
         if prefix in compilation_config.static_forward_context:
             raise ValueError("Duplicate layer name: {}".format(prefix))
         compilation_config.static_forward_context[prefix] = self

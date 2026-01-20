@@ -256,6 +256,7 @@ def override_forward_context(forward_context: ForwardContext | None):
     global _forward_context
     prev_context = _forward_context
     _forward_context = forward_context
+    print(f"----pre forward:{id(prev_context)}, now forward:{id(_forward_context)}--------" )
     try:
         yield
     finally:
@@ -318,7 +319,7 @@ def set_forward_context(
         batch_descriptor,
         ubatch_slices,
     )
-
+    print(f"------create new forward context: {id(forward_context)}------")
     try:
         with override_forward_context(forward_context):
             yield

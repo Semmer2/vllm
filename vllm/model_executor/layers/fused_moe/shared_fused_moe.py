@@ -25,6 +25,7 @@ class SharedFusedMoE(FusedMoE):
         use_overlapped: bool = True,
         **kwargs,
     ):
+        print("------------call ori Shared fused moe-------------")
         super().__init__(**kwargs)
         self._shared_experts = shared_experts
 

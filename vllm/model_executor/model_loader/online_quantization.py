@@ -69,12 +69,12 @@ def maybe_save_metadata_and_attributes_for_weight_reloading(
 ):
     # following is to support on the fly quantization, currently only supported
     # for torchao
-    if model_config.quantization != "torchao":
+    if model_config and model_config.quantization != "torchao":
         return
 
     from vllm.model_executor.model_loader.weight_utils import get_quant_config
 
-    quant_config = get_quant_config(model_config, None)
+    quant_config = get_quant_config(model_config, None) if model_config else None
 
     # If checkpoint is already torchao serialized, this means it's
     # pre-quantized quantization case, we'll skip saving the metadata

@@ -616,7 +616,7 @@ class ModelConfig:
 
         if self.runner_type == "generate" and not is_generative_model:
             generate_converts = _RUNNER_CONVERTS["generate"]
-            if self.convert_type not in generate_converts:
+            if self.convert_type not in generate_converts and self.convert_type != "none":
                 # Currently we don't have any converters for generative models
                 raise ValueError("This model does not support `--runner generate`.")
         if self.runner_type == "pooling" and not is_pooling_model:

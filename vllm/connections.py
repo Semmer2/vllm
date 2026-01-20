@@ -63,6 +63,7 @@ class HTTPConnection:
 
         return client.get(
             url,
+            verify=False,
             headers=self._headers(**extra_headers),
             stream=stream,
             timeout=timeout,
@@ -84,6 +85,7 @@ class HTTPConnection:
 
         return client.get(
             url,
+            verify=False,
             headers=self._headers(**extra_headers),
             timeout=timeout,
             allow_redirects=allow_redirects,
